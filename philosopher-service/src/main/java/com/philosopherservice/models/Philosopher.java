@@ -5,16 +5,29 @@ import java.awt.*;
 public class Philosopher {
     private int id;
     private PhilosopherState state;
-    private int logicalClock;
+    private LogicalClock clock;
 
     public Philosopher(int id){
         this.id = id;
         this.state=PhilosopherState.THINKING;
-        this.logicalClock=0;
+        this.clock=new LogicalClock(0);
     }
 
     public int getId() {
         return id;
     }
 
+    public LogicalClock getClock() {
+    return clock;}
+
+    public PhilosopherState getState() {
+        return state;
+    }
+
+    public void setState(PhilosopherState state) {
+        this.state = state;
+    }
+    public void setClock(LogicalClock clock) {
+        this.clock = clock;
+    }
 }
