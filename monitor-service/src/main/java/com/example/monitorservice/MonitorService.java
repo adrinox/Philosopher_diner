@@ -13,7 +13,7 @@ public class MonitorService {
     }
 
     public List<StateHistoryEntry> getHistory(){
-
+        return null;
     }
 
 
