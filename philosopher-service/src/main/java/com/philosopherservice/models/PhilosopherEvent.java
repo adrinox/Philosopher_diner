@@ -13,9 +13,11 @@ public class PhilosopherEvent {
     public int getPhilosopherID() {
         return philosopherID;
     }
+
     public PhilosopherEventType getEventType() {
         return eventType;
     }
+
     public long getLogicalTime() {
         return logicalTime;
     }

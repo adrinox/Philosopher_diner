@@ -17,8 +17,7 @@ public class Philosopher {
         return id;
     }
 
-    public LogicalClock getClock() {
-    return clock;}
+    public LogicalClock getClock() {return clock;}
 
     public PhilosopherState getState() {
         return state;
@@ -27,6 +26,7 @@ public class Philosopher {
     public void setState(PhilosopherState state) {
         this.state = state;
     }
+
     public void setClock(LogicalClock clock) {
         this.clock = clock;
     }
