@@ -6,7 +6,17 @@ public class PhilosopherMonitorState {
     private long lastLogicalTimestamp;
 
     public void update(PhilosopherEvent event){
-
+        switch(event.getEventType()){
+            case HUNGRY :
+                currentState = PhilosopherState.HUNGRY;
+                break;
+            case EATING:
+                currentState = PhilosopherState.EATING;
+                break;
+            case DONE:
+                currentState = PhilosopherState.THINKING;
+                break;
+        }
     }
 
     public PhilosopherState getCurrentState(){
