@@ -1,25 +1,23 @@
 package com.philosopherservice.models;
 
 public class PhilosopherEvent {
-    private final int philosopherID;
+    private final int philosopherId;
     private final PhilosopherEventType eventType;
-    private final long logicalTime;
+    private final long timestamp;
 
-    public PhilosopherEvent(int id, PhilosopherEventType eventType, long logicalTime) {
-        this.philosopherID=id;
+    public PhilosopherEvent(int id, PhilosopherEventType eventType, long timestamp) {
+        this.philosopherId=id;
         this.eventType = eventType;
-        this.logicalTime=logicalTime;
+        this.timestamp=timestamp;
     }
-    public int getPhilosopherID() {
-        return philosopherID;
+    public int getPhilosopherId() {
+        return philosopherId;
     }
-
     public PhilosopherEventType getEventType() {
         return eventType;
     }
-
-    public long getLogicalTime() {
-        return logicalTime;
+    public long getTimestamp() {
+        return timestamp;
     }
 
 }

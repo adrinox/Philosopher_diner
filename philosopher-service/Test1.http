@@ -1,0 +1,32 @@
+### 1. Le philosophe devient affamé
+POST http://localhost:8081/philosophers/hungry
+
+###
+
+### 2. Vérifier son état dans le monitor
+GET http://localhost:8080/events/states
+
+###
+
+### 3. Le philosophe commence à manger
+POST http://localhost:8081/philosophers/eat
+
+###
+
+### 4. Vérifier son état dans le monitor
+GET http://localhost:8080/events/states
+
+###
+
+### 5. Le philosophe termine de manger
+POST http://localhost:8081/philosophers/finish
+
+###
+
+### 6. Vérifier son état final dans le monitor
+GET http://localhost:8080/events/states
+
+###
+
+### 7. Vérifier l'historique reçu par le monitor
+GET http://localhost:8080/events/history

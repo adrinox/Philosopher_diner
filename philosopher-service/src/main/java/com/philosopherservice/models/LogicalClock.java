@@ -7,8 +7,9 @@ public class LogicalClock {
         this.counter = counter;
     }
 
-    public void tick() {
+    public long tick() {
         counter++;
+        return counter;
     }
     public long getCounter() {
         return counter;
