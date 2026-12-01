@@ -14,12 +14,6 @@ public class MonitorController {
         this.monitorService = monitorService;
     }
 
-    // Recevoir les événements du philosopher-service
-    @PostMapping
-    public void receiveEvent(@RequestBody PhilosopherEvent event) {
-        monitorService.receiveEvent(event);
-    }
-
     // Consulter les états actuels
     @GetMapping("/states")
     public Map<Integer, PhilosopherState> getStates() {

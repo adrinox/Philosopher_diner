@@ -5,15 +5,14 @@ import org.springframework.web.client.RestTemplate;
 
 
 public class Philosopher {
-    private int id;
+    private final int id;
     private PhilosopherState state;
-    private LogicalClock clock;
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final LogicalClock clock;
 
-    public Philosopher(int id){
+    public Philosopher(int id) {
         this.id = id;
-        this.state=PhilosopherState.THINKING;
-        this.clock=new LogicalClock(0);
+        this.state = PhilosopherState.THINKING;
+        this.clock = new LogicalClock(0);
     }
 
     public int getId() {
@@ -21,7 +20,8 @@ public class Philosopher {
     }
 
     public LogicalClock getClock() {
-    return clock;}
+        return clock;
+    }
 
     public PhilosopherState getState() {
         return state;
@@ -31,31 +31,24 @@ public class Philosopher {
         state = PhilosopherState.THINKING;
     }
 
-    public void getHungry() {
+    public PhilosopherEvent getHungry() {
         state = PhilosopherState.HUNGRY;
-        emitEvent(PhilosopherEventType.HUNGRY);
+        return createEvent(PhilosopherEventType.HUNGRY);
     }
 
-    public void eat() {
+    public PhilosopherEvent eat() {
         state = PhilosopherState.EATING;
-        emitEvent(PhilosopherEventType.EATING);
+        return createEvent(PhilosopherEventType.EATING);
     }
 
-    public void finishEating() {
+    public PhilosopherEvent finishEating() {
         state = PhilosopherState.THINKING;
-        emitEvent(PhilosopherEventType.DONE);
+        return createEvent(PhilosopherEventType.DONE);
     }
 
-    public void emitEvent(PhilosopherEventType type) {
+    private PhilosopherEvent createEvent(PhilosopherEventType type) {
         long timestamp = clock.tick();
 
-        PhilosopherEvent event =
-                new PhilosopherEvent(id, type, timestamp);
-
-        restTemplate.postForObject(
-                "http://localhost:8080/events",
-                event,
-                Void.class
-        );
+        return new PhilosopherEvent(id, type, timestamp);
     }
 }
