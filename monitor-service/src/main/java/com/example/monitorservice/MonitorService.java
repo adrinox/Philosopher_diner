@@ -1,9 +1,12 @@
 package com.example.monitorservice;
 
+import org.springframework.stereotype.Service;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Service
 public class MonitorService {
     private EventHistory history = new EventHistory();
     private Map<Integer,PhilosopherState> states = new HashMap<>();

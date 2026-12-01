@@ -1,19 +1,35 @@
 package com.example.monitorservice;
 
 public class PhilosopherEvent {
-    private int philospherId;
+
+    private int philosopherId;
     private EventType eventType;
     private long timestamp;
 
-    public int getPhilosopherId(){
-        return philospherId;
+    public PhilosopherEvent() {
     }
 
-    public EventType getEventType(){
+    public int getPhilosopherId() {
+        return philosopherId;
+    }
+
+    public void setPhilosopherId(int philosopherId) {
+        this.philosopherId = philosopherId;
+    }
+
+    public EventType getEventType() {
         return eventType;
+    }
+
+    public void setEventType(EventType eventType) {
+        this.eventType = eventType;
     }
 
     public long getTimestamp() {
         return timestamp;
+    }
+
+    public void setTimestamp(long timestamp) {
+        this.timestamp = timestamp;
     }
 }
