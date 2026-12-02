@@ -24,10 +24,19 @@ public class PhilosopherEventProducer {
     public CompletableFuture<SendResult<String, PhilosopherEvent>>
     publish(PhilosopherEvent event) {
 
-        System.out.println("Tentative de publication...");
+        String key = String.valueOf(event.getPhilosopherId());
 
-        return CompletableFuture.failedFuture(
-                new RuntimeException("Erreur Kafka simulée")
-        );
+        try {
+            return kafkaTemplate.send(TOPIC, key, event)
+                    .whenComplete((result, exception) -> {
+                        if (exception != null) {
+                            System.err.println("Erreur Kafka : " + exception.getMessage());
+                        } else {
+                            System.out.println("Événement envoyé à Kafka !");
+                        }
+                    });
+        } catch (Exception exception) {
+            return CompletableFuture.failedFuture(exception);
+        }
     }
 }
