@@ -2,44 +2,48 @@ package com.philosopherservice;
 
 import com.philosopherservice.models.Philosopher;
 import com.philosopherservice.models.PhilosopherEvent;
-import com.philosopherservice.kafka.PhilosopherEventProducer;
+import com.philosopherservice.resilience.ResilientEventPublisher;
 
 import org.springframework.web.bind.annotation.*;
-import java.util.concurrent.TimeUnit;
+
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/philosophers")
 public class PhilosopherController {
 
     private final Philosopher philosopher;
-    private final PhilosopherEventProducer producer;
+    private final ResilientEventPublisher eventPublisher;
 
     public PhilosopherController(
             Philosopher philosopher,
-            PhilosopherEventProducer producer) {
+            ResilientEventPublisher eventPublisher) {
 
         this.philosopher = philosopher;
-        this.producer = producer;
+        this.eventPublisher = eventPublisher;
     }
 
     @PostMapping("/hungry")
-    public synchronized PhilosopherEvent hungry() throws Exception {
+    public synchronized CompletableFuture<PhilosopherEvent> hungry() {
+
         PhilosopherEvent event = philosopher.getHungry();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+
+        return eventPublisher.publishEvent(event);
     }
 
     @PostMapping("/eat")
-    public synchronized PhilosopherEvent eat() throws Exception {
+    public synchronized CompletableFuture<PhilosopherEvent> eat() {
+
         PhilosopherEvent event = philosopher.eat();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+
+        return eventPublisher.publishEvent(event);
     }
 
     @PostMapping("/finish")
-    public synchronized PhilosopherEvent finish() throws Exception {
+    public synchronized CompletableFuture<PhilosopherEvent> finish() {
+
         PhilosopherEvent event = philosopher.finishEating();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+
+        return eventPublisher.publishEvent(event);
     }
 }
