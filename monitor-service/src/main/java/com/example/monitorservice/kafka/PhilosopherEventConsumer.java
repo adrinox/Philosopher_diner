@@ -1,5 +1,7 @@
-package com.example.monitorservice;
+package com.example.monitorservice.kafka;
 
+import com.example.monitorservice.models.MonitorService;
+import com.example.monitorservice.models.PhilosopherEvent;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 

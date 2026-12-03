@@ -1,6 +1,6 @@
 package com.philosopherservice.models;
 
-import com.philosopherservice.models.Philosopher;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -8,7 +8,9 @@ import org.springframework.context.annotation.Configuration;
 public class PhilosopherConfig {
 
     @Bean
-    public Philosopher philosopher() {
-        return new Philosopher(1);
+    public Philosopher philosopher(
+            @Value("${philosopher.id:1}") int id) {
+
+        return new Philosopher(id);
     }
 }

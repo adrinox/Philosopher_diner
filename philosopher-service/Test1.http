@@ -26,7 +26,8 @@ POST http://localhost:8081/philosophers/finish
 ### 6. Vérifier son état final dans le monitor
 GET http://localhost:8080/events/states
 
-###
+### Qui possède les fourchettes ?
+GET http://localhost:8090/forks
 
 ### 7. Vérifier l'historique reçu par le monitor
 GET http://localhost:8080/events/history

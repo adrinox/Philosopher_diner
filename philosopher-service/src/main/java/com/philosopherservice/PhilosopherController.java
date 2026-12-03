@@ -1,45 +1,37 @@
 package com.philosopherservice;
 
-import com.philosopherservice.models.Philosopher;
+import com.philosopherservice.service.PhilosopherActions;
 import com.philosopherservice.models.PhilosopherEvent;
-import com.philosopherservice.kafka.PhilosopherEventProducer;
-
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
-import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/philosophers")
+@ConditionalOnProperty(
+        name = "philosopher.simulation.enabled",
+        havingValue = "false",
+        matchIfMissing = true
+)
 public class PhilosopherController {
 
-    private final Philosopher philosopher;
-    private final PhilosopherEventProducer producer;
+    private final PhilosopherActions actions;
 
-    public PhilosopherController(
-            Philosopher philosopher,
-            PhilosopherEventProducer producer) {
-
-        this.philosopher = philosopher;
-        this.producer = producer;
+    public PhilosopherController(PhilosopherActions actions) {
+        this.actions = actions;
     }
 
     @PostMapping("/hungry")
-    public synchronized PhilosopherEvent hungry() throws Exception {
-        PhilosopherEvent event = philosopher.getHungry();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+    public PhilosopherEvent hungry() {
+        return actions.hungry();
     }
 
     @PostMapping("/eat")
-    public synchronized PhilosopherEvent eat() throws Exception {
-        PhilosopherEvent event = philosopher.eat();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+    public PhilosopherEvent eat() {
+        return actions.eat();
     }
 
     @PostMapping("/finish")
-    public synchronized PhilosopherEvent finish() throws Exception {
-        PhilosopherEvent event = philosopher.finishEating();
-        producer.publish(event).get(10, TimeUnit.SECONDS);
-        return event;
+    public PhilosopherEvent finish() {
+        return actions.finish();
     }
 }

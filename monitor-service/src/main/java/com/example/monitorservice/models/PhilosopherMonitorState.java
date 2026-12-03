@@ -1,4 +1,4 @@
-package com.example.monitorservice;
+package com.example.monitorservice.models;
 
 public class PhilosopherMonitorState {
     private int philospherId;
