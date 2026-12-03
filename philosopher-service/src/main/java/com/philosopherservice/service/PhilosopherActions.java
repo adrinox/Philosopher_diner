@@ -1,8 +1,9 @@
 package com.philosopherservice.service;
 
-import com.philosopherservice.kafka.PhilosopherEventProducer;
 import com.philosopherservice.models.Philosopher;
 import com.philosopherservice.models.PhilosopherEvent;
+import com.philosopherservice.resilience.ResilientEventPublisher;
+
 import org.springframework.stereotype.Service;
 
 import java.util.concurrent.TimeUnit;
@@ -11,13 +12,14 @@ import java.util.concurrent.TimeUnit;
 public class PhilosopherActions {
 
     private final Philosopher philosopher;
-    private final PhilosopherEventProducer producer;
+    private final ResilientEventPublisher publisher;
 
     public PhilosopherActions(
             Philosopher philosopher,
-            PhilosopherEventProducer producer) {
+            ResilientEventPublisher publisher) {
+
         this.philosopher = philosopher;
-        this.producer = producer;
+        this.publisher = publisher;
     }
 
     public synchronized PhilosopherEvent hungry() {
@@ -34,15 +36,18 @@ public class PhilosopherActions {
 
     private PhilosopherEvent publish(PhilosopherEvent event) {
         try {
-            producer.publish(event).get(10, TimeUnit.SECONDS);
-            return event;
+            return publisher.publishEvent(event)
+                    .get(15, TimeUnit.SECONDS);
+
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+
             throw new IllegalStateException(
-                    "Publication Kafka interrompue", e);
+                    "Publication interrompue", e);
+
         } catch (Exception e) {
             throw new IllegalStateException(
-                    "Échec de publication Kafka", e);
+                    "Échec de publication malgré la résilience", e);
         }
     }
 }
