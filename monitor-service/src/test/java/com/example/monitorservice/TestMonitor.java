@@ -1,5 +1,9 @@
 package com.example.monitorservice;
 
+import com.example.monitorservice.models.Dashboard;
+import com.example.monitorservice.models.MonitorService;
+import com.example.monitorservice.models.PhilosopherEvent;
+
 public class TestMonitor {
 
     public static void main(String[] args) {

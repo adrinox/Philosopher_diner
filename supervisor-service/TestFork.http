@@ -1,0 +1,20 @@
+### 1. Voir toutes les fourchettes
+GET http://localhost:8090/forks
+
+### 2. Vérifier si F1 est libre
+GET http://localhost:8090/forks/1/available
+
+### 3. P1 demande F1
+POST http://localhost:8090/forks/1/acquire?philosopherId=1
+
+### 4. P2 tente également de prendre F1
+POST http://localhost:8090/forks/1/acquire?philosopherId=2
+
+### 5. Vérifier les propriétaires
+GET http://localhost:8090/forks
+
+### 6. P1 libère F1
+POST http://localhost:8090/forks/1/release?philosopherId=1
+
+### 7. P2 peut maintenant prendre F1
+POST http://localhost:8090/forks/1/acquire?philosopherId=2

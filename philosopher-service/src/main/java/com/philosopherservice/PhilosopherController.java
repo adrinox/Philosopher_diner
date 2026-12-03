@@ -1,49 +1,37 @@
 package com.philosopherservice;
 
-import com.philosopherservice.models.Philosopher;
+import com.philosopherservice.service.PhilosopherActions;
 import com.philosopherservice.models.PhilosopherEvent;
-import com.philosopherservice.resilience.ResilientEventPublisher;
-
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/philosophers")
+@ConditionalOnProperty(
+        name = "philosopher.simulation.enabled",
+        havingValue = "false",
+        matchIfMissing = true
+)
 public class PhilosopherController {
 
-    private final Philosopher philosopher;
-    private final ResilientEventPublisher eventPublisher;
+    private final PhilosopherActions actions;
 
-    public PhilosopherController(
-            Philosopher philosopher,
-            ResilientEventPublisher eventPublisher) {
-
-        this.philosopher = philosopher;
-        this.eventPublisher = eventPublisher;
+    public PhilosopherController(PhilosopherActions actions) {
+        this.actions = actions;
     }
 
     @PostMapping("/hungry")
-    public synchronized CompletableFuture<PhilosopherEvent> hungry() {
-
-        PhilosopherEvent event = philosopher.getHungry();
-
-        return eventPublisher.publishEvent(event);
+    public PhilosopherEvent hungry() {
+        return actions.hungry();
     }
 
     @PostMapping("/eat")
-    public synchronized CompletableFuture<PhilosopherEvent> eat() {
-
-        PhilosopherEvent event = philosopher.eat();
-
-        return eventPublisher.publishEvent(event);
+    public PhilosopherEvent eat() {
+        return actions.eat();
     }
 
     @PostMapping("/finish")
-    public synchronized CompletableFuture<PhilosopherEvent> finish() {
-
-        PhilosopherEvent event = philosopher.finishEating();
-
-        return eventPublisher.publishEvent(event);
+    public PhilosopherEvent finish() {
+        return actions.finish();
     }
 }

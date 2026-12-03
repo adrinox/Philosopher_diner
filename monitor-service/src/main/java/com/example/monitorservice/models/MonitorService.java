@@ -1,4 +1,4 @@
-package com.example.monitorservice;
+package com.example.monitorservice.models;
 
 import org.springframework.stereotype.Service;
 
@@ -9,7 +9,7 @@ import java.util.Map;
 @Service
 public class MonitorService {
     private EventHistory history = new EventHistory();
-    private Map<Integer,PhilosopherState> states = new HashMap<>();
+    private Map<Integer, PhilosopherState> states = new HashMap<>();
 
     public void receiveEvent(PhilosopherEvent event){
         PhilosopherState state;

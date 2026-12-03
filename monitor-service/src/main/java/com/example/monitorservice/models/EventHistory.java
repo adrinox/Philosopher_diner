@@ -1,4 +1,4 @@
-package com.example.monitorservice;
+package com.example.monitorservice.models;
 
 import java.util.ArrayList;
 import java.util.List;
